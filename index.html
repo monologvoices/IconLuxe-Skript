@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ICON LUXE — Script Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#15120d;--card:#1f1b14;--panel:#2a2317;--text:#f6f1e3;--mute:#aaa28d;
+    --yellow:#ffdf3f;--gold:#f0cb2e;--line:#37301f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+  .wrap{max-width:680px;margin:0 auto;padding:1.4rem 1.1rem 6rem}
+  header{padding:.5rem 0 1.1rem;border-bottom:1px solid var(--line);margin-bottom:1.3rem}
+  .wordmark{font-family:'JetBrains Mono',monospace;font-weight:800;letter-spacing:.3em;font-size:.72rem;color:var(--gold);margin-bottom:.5rem}
+  h1{font-size:1.7rem;font-weight:900;letter-spacing:-.02em}
+  header p{color:var(--mute);font-size:.92rem;font-weight:600;margin-top:.35rem}
+
+  .step{margin-bottom:1rem}
+  .step label{display:block;font-size:.7rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:.45rem}
+  .step .sub{font-size:.7rem;color:var(--mute);font-weight:600;text-transform:none;letter-spacing:0}
+  select{width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:.7rem;padding:.8rem .9rem;font-family:inherit;font-size:.95rem;font-weight:600;appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23f0cb2e' stroke-width='3'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat:no-repeat;background-position:right 1rem center}
+  select:focus{outline:none;border-color:var(--gold)}
+  optgroup{color:var(--gold);font-weight:800}
+  option{color:var(--text);background:var(--card);font-weight:500}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+  @media(max-width:460px){.pair{grid-template-columns:1fr}}
+
+  .toolbar{display:flex;gap:.6rem;margin:1.3rem 0 .8rem;flex-wrap:wrap}
+  button{font-family:inherit;font-weight:800;font-size:.85rem;border-radius:.7rem;padding:.7rem 1.05rem;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;transition:.15s}
+  button:hover{border-color:var(--gold)}
+  button.primary{background:linear-gradient(90deg,var(--gold),var(--yellow));color:#1a1503;border:none}
+  button.primary:active{transform:translateY(1px)}
+
+  .out{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.2rem 1.2rem 1.1rem;margin-top:.4rem}
+  .out .meta{font-size:.66rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:.9rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+  .out .meta b{color:var(--gold)}
+  .out .meta .chip{border:1px solid var(--line);border-radius:1rem;padding:.18rem .55rem;color:var(--mute);font-weight:700;letter-spacing:.02em}
+  .script{font-size:1.07rem;line-height:1.95;font-weight:500;white-space:pre-wrap}
+  .script .lead{color:var(--yellow);font-weight:700}
+  .legend{font-size:.76rem;color:var(--mute);font-weight:600;margin-top:1rem;line-height:1.6;border-top:1px solid var(--line);padding-top:.8rem}
+  .copied{color:var(--gold)!important}
+  .note{font-size:.78rem;color:var(--mute);font-weight:600;margin-top:1.4rem;line-height:1.65;border-top:1px solid var(--line);padding-top:1rem}
+  .note b{color:var(--yellow)}
+</style>
+</head>
+<body>
+<noscript>
+  <div style="background:#3a1d12;color:#ffd8c2;border:1px solid #7a3a22;border-radius:.8rem;padding:1rem 1.1rem;margin:1rem;font-family:system-ui,sans-serif;font-weight:600;line-height:1.6">
+    ⚠️ Tool ni perlu dibuka dalam <b>browser sebenar</b> (Chrome / Safari), bukan preview WhatsApp / email / Drive.<br>
+    Di phone: download file dulu → tekan & tahan → <b>Open with → Chrome / Safari</b>.
+  </div>
+</noscript>
+<div class="wrap">
+  <header>
+    <div class="wordmark">ICON LUXE</div>
+    <h1>Script Generator</h1>
+    <p>Pilih bahan → dapat skrip penuh, siap dari hook sampai CTA. Tekan "Variasi lain" untuk versi berbeza.</p>
+  </header>
+
+  <div class="step">
+    <label>1 · Callout <span class="sub">— kita cakap dengan siapa</span></label>
+    <select id="callout"></select>
+  </div>
+  <div class="step">
+    <label>2 · Pain / Desire <span class="sub">— pilih satu atau dua (boleh skip)</span></label>
+    <div class="pair">
+      <select id="pain"></select>
+      <select id="desire"></select>
+    </div>
+  </div>
+  <div class="step">
+    <label>3 · Formula <span class="sub">— angle & struktur</span></label>
+    <select id="formula"></select>
+  </div>
+  <div class="step pair">
+    <div><label>4 · Solution</label><select id="solution"></select></div>
+    <div><label>5 · CTA</label><select id="cta"></select></div>
+  </div>
+
+  <div class="toolbar">
+    <button class="primary" id="copyBtn">Copy skrip</button>
+    <button id="varyBtn">↻ Variasi lain</button>
+    <button id="randBtn">🎲 Random</button>
+    <button id="resetBtn">Reset</button>
+  </div>
+
+  <div class="out">
+    <div class="meta" id="meta"></div>
+    <div class="script" id="script"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <p class="note"><b>Ingat:</b> ini draf lengkap — kemas ikut suara sendiri sebelum guna. Setiap skrip dah ada pain/desire, functional value, symbolic value, brand positioning dan CTA. Sebelum post: check callout betul, bahasa sopan, elak controversial. Takde formula wajib.<br><br><b>Bagi staff:</b> save file ni dalam device (atau Add to Home Screen) — dia jalan offline, tak perlu internet.</p>
+</div>
+
+<script>
+const CALLOUTS = {
+ "Soft & Natural":["Luxury lover","Handbag lover","Classy girls","Working woman","Career woman","Smart buyer","Modern woman","Bag lover","First luxury buyer","Self-reward girl"],
+ "More Premium":["Smart luxury buyer","Premium taste woman","Value-driven luxury buyer","Modern luxury woman","Curated bag lover","Luxury collector","Classic bag lover","Timeless style lover","Quiet luxury lover","Smart money buyer"],
+ "Local / Relatable":["Yang suka branded bag","Yang tengah survey handbag","Yang nak beli bag first time","Yang takut terbeli fake","Yang suka tengok live handbag","Yang nak reward diri","Yang nak nampak mahal","Yang suka LV / Gucci / Prada","Yang tengah cari bag kerja","Yang nak cari gift untuk wife"],
+ "Wife Segment":["Smart wife","Working wife","Modern wife","Classy wife","Isteri yang nak reward diri","Wife yang suka luxury","Wife yang beli tapi kena make sense","Mak-mak classy","Mummy yang nak reward diri","Mummy with premium taste"],
+ "Professional":["Boss lady","Independent woman","Corporate woman","Sales leader","Beauty founder","Business owner","Content creator","Women in business"],
+ "Gift Buyer":["Husband yang nak cari gift","Suami yang nak bagi surprise","Yang nak hadiah anniversary","Yang nak cari birthday gift","Yang nak bagi premium gift","Yang nak hadiah nampak mahal tapi make sense"]
+};
+const PAINS = {
+ "Fake Anxiety":["takut terbeli fake","risau superfake","takut seller claim original tapi tiada proof","takut certificate tak credible","takut hidden repair atau replacement part","takut gambar cantik tapi barang sebenar lain","takut bayar mahal rupanya bukan authentic"],
+ "Overpay Pain":["tak nak bayar full retail kalau boleh dapat value lebih baik","takut rasa rugi bila tahu harga retail terlalu tinggi","nak luxury tapi tak nak overpay","nak purchase yang smart, bukan membazir","nak save intelligently, bukan sekadar cari murah"],
+ "Justification Pressure":["nak beli tapi kena make sense","rasa bersalah sebab ada commitment keluarga","perlu justify purchase pada diri atau pasangan","nak luxury tapi masih nak jaga cashflow","nak reward diri tapi tak nak rasa careless"],
+ "Fear of Wrong Piece":["takut pilih model yang tak sesuai lifestyle","takut beli size yang salah","takut style cepat outdated","takut susah nak pakai selalu","takut resale value jatuh","takut menyesal selepas beli"],
+ "Seller Trust Issue":["takut seller hilang lepas payment","takut condition tak transparent","takut hidden flaw","takut tiada aftersales","takut seller guna gambar misleading","takut tiada proper consultation"]
+};
+const DESIRES = ["nak nampak polished","nak rasa feminine","nak feel classy","nak nampak premium","nak ada authentic luxury bag","nak rasa confident","nak luxury access without overpaying","nak prestige without guilt","nak smarter buying satisfaction","nak rasa menang bila dapat good deal","nak self reward yang justified","nak social validation","nak exclusivity","nak VIP access feeling","nak curated piece","nak feel elevated","nak jadi smart buyer","nak same luxury, better value, smarter purchase"];
+const SOLUTIONS = ["Icon Luxe bantu pilih beg authentic mengikut bajet, style dan condition yang sesuai.","Icon Luxe bantu awak beli luxury dengan lebih confident.","Icon Luxe jadikan luxury ownership lebih trusted, accessible dan experience-driven.","Icon Luxe bantu awak dapat prestige yang sama dengan value yang lebih baik.","Icon Luxe kurangkan risiko fake, overpay dan tersalah pilih.","Icon Luxe sediakan curated luxury access dengan condition yang transparent.","Icon Luxe bukan sekadar jual handbag — kami bantu awak buat keputusan luxury yang lebih bijak.","Icon Luxe bantu awak rotate, upgrade dan own luxury dengan lebih bijak."];
+const CTAS = {
+ "Soft":["Save dulu post ni sebelum awak beli preloved bag pertama.","Follow Icon Luxe untuk tips beli luxury bag yang lebih bijak.","Komen \"BAG\" dan kami share checklist authenticity dengan awak.","DM kami kalau awak nak tanya model mana yang sesuai."],
+ "Mid":["WhatsApp Icon Luxe untuk tengok stock yang available sekarang.","DM kami untuk recommendation ikut bajet dan style awak.","Tanya team kami dulu sebelum awak decide mana-mana model.","Minta condition video dulu sebelum awak booking — kami sedia bagi."],
+ "Strong":["Join live kami sekarang — item terhad dan cepat sold.","Book slot consultation dengan team Icon Luxe hari ni.","WhatsApp kami sekarang sebelum piece ni sold.","Secure piece pilihan awak sebelum orang lain booking dulu."]
+};
+const DEFAULT_CTA = "WhatsApp Icon Luxe untuk recommendation ikut bajet dan style awak.";
+
+const MECH = {
+ "Fake Anxiety":[
+  "Sebab tu, setiap bag lalui authentication process dengan proof dan condition disclosure sebelum sampai ke tangan awak.",
+  "Awak tak perlu harap pada cakap seller — setiap piece ada bukti authenticity dan condition yang jelas."],
+ "Overpay Pain":[
+  "Harga pula disandarkan pada market price sebenar, jadi awak dapat prestige yang sama tanpa bayar retail penuh.",
+  "Awak bayar untuk value, bukan untuk markup — setiap harga ada justifikasi pasaran."],
+ "Justification Pressure":[
+  "Kami bantu awak nilai value sebenar piece tu, jadi pembelian ni boleh awak justify dengan yakin.",
+  "Bila authenticity, condition dan value semua jelas, senang nak buat keputusan yang awak takkan menyesal."],
+ "Fear of Wrong Piece":[
+  "Team kami recommend ikut bajet, lifestyle dan style awak — termasuk ambil kira resale value piece tu.",
+  "Sebelum awak commit, kami padankan model dengan cara hidup awak supaya ia berbaloi dipakai lama."],
+ "Seller Trust Issue":[
+  "Awak dapat real condition video, disclosure yang jujur, dan consultation sebelum awak booking.",
+  "Dari condition sebenar sampai aftersales — semua transparent, tiada kejutan lepas awak bayar."],
+ "default":[
+  "Setiap bag lalui authentication dan condition checking, dengan consultation sebelum awak decide.",
+  "Semua disusun rapi — authentication, condition disclosure dan consultation — supaya awak beli dengan tenang."]
+};
+const PAYOFF_DEFAULT = [
+ "Akhirnya, ini bukan sekadar dapat handbag — awak rasa confident, elevated dan yakin dengan pilihan sendiri.",
+ "Lebih dari sekadar bag — ia prestige tanpa rasa bersalah, dan kepuasan jadi pembeli yang bijak.",
+ "Awak bukan beli bag semata — awak beli ketenangan, prestige, dan rasa menang sebagai smart buyer."];
+const POSITIONING = [
+ "Icon Luxe bukan sekadar jual handbag — kami buat luxury ownership lebih trusted, accessible dan experience-driven.",
+ "Falsafah kami mudah: same prestige, better value, smarter purchase.",
+ "Di Icon Luxe, luxury bukan tentang bayar paling mahal — tapi own dengan paling bijak."];
+
+const DEFAULT_PAIN = "teragak-agak nak beli sebab takut tersilap";
+const DEFAULT_DESIRE = "own authentic luxury bag dengan penuh yakin";
+
+const OPEN = {
+ "Problem":[
+  ["PAS","Masih {p}?\nLagi sakit bila dah keluar duit ribuan, baru sedar condition tak macam yang dijanjikan."],
+  ["PADS","Ramai {c} nak luxury bag original, tapi takut tersilap beli.\nLagi pening bila semua seller claim barang mereka authentic — entah mana satu boleh percaya.\nDan pilih sebab paling murah pun bukan jawapan; murah tak sama dengan value kalau condition dan authenticity kabur."],
+  ["PAPA","Kalau awak {p}, yang awak perlukan bukan harga paling murah — tapi proses beli yang betul-betul boleh dipercayai."],
+  ["Problem-Solution-Proof","Masalah sebenar bukan 'preloved' — tapi tak tahu beza bag yang betul-betul value dengan yang sekadar nampak murah."],
+  ["Pain-Dream-Fix","Awak penat {p}?\nBayangkan boleh own authentic luxury bag — dengan apa yang awak nak: {d}."],
+  ["Enemy Formula","Musuh sebenar bukan preloved luxury bag.\nMusuh sebenar ialah beli tanpa proof, tanpa condition detail, tanpa seller yang boleh dipercayai — itu yang buat ramai {c} rasa rugi."],
+  ["Mistake Formula","Ramai {c} buat satu silap besar masa beli luxury bag pertama: pilih sebab nampak murah atau sebab viral, bukan sebab ia betul-betul value."],
+  ["Myth-Busting","Ramai {c} ingat preloved luxury bag mesti nampak lusuh atau berisiko.\nSebenarnya, preloved boleh jadi pembelian paling bijak — asalkan authentic, condition cantik, dan harga jauh lebih value dari retail."],
+  ["Gap Formula","Sekarang awak suka tengok luxury bag, tapi masih teragak-agak sebab {p}.\nYang awak nak sebenarnya cuma satu — {d} — dan yang menghalang selama ni cuma trust serta kepastian."]
+ ],
+ "Transformation":[
+  ["BAB","Dulu, nak nampak premium rasa macam wajib bayar harga retail yang mencekik.\nSekarang? Awak boleh dapat authentic bag pada value yang jauh lebih masuk akal — dan {d}."],
+  ["Before-After-Proof-CTA","Dulu ramai {c} takut beli preloved sebab {p}.\nSekarang keputusan jadi mudah — bila authenticity, condition dan harga semua terbukti di depan mata."],
+  ["Dream Outcome","Apa yang awak nak — {d} — sebenarnya boleh dicapai.\nYang menghalang selama ni cuma satu: {p}."],
+  ["From-To","Dari teragak-agak dan {p}, kepada akhirnya memiliki authentic luxury bag yang awak banggakan."],
+  ["Zero-to-Hero","Mula-mula memang menakutkan — tak tahu beza bag yang worth it dengan yang sekadar murah.\nTapi lepas ada orang tunjuk cara nilai authenticity dan condition, semuanya jadi jelas."],
+  ["Then vs Now","Dulu, luxury resale dipandang sekadar 'barang terpakai'.\nSekarang, ia jadi pilihan ownership paling bijak untuk buyer yang pentingkan value dan authenticity."],
+  ["Transformation Stack","Bermula dengan satu ketakutan — {p}.\nTapi bila ada authentication, condition checking dan consultation, ketakutan itu bertukar jadi keyakinan."]
+ ],
+ "Benefit":[
+  ["FAB","Setiap bag di Icon Luxe lalui authentication process dan quality control sebelum sampai ke tangan awak.\nMaksudnya, awak tak perlu bergantung pada janji seller semata — awak ada bukti."],
+  ["So What","Icon Luxe curate setiap piece — bukan semua bag masuk inventory, hanya yang lulus standard.\nApa maknanya untuk awak? Awak tak payah pening tapis sendiri mana yang elok dan mana yang patut dielak."],
+  ["Benefit Stack","Dengan Icon Luxe, awak dapat tiga benda serentak: akses pada authentic luxury bag, value yang lebih bijak dari retail, dan keyakinan kerana ada authentication serta consultation."],
+  ["Value Equation","Awak nak sesuatu yang jelas: {d}.\nDengan Icon Luxe, peluang awak capai lebih tinggi sebab ada authentication; prosesnya senang sebab recommendation terus dari WhatsApp; dan risikonya rendah sebab awak tak decide sorang-sorang."],
+  ["WIIFM","Apa sebenarnya {c} dapat bila beli dari Icon Luxe?\nBukan sekadar sebuah handbag bertukar tangan."],
+  ["Feature-to-Feeling","Curated access dan premium consultation — itu yang Icon Luxe sediakan.\nTapi yang awak betul-betul rasa: confident, exclusive, dan dilayan seperti VIP."],
+  ["Outcome-Oriented","Icon Luxe tak jual handbag.\nKami 'jual' rasa confident bila melangkah masuk satu bilik, rasa classy masa dinner, dan kepuasan tahu awak dapat prestige yang sama pada harga yang lebih bijak."]
+ ],
+ "Hook":[
+  ["Core Hook","Untuk {c} yang {p} — ini cara beli yang jauh lebih bijak."],
+  ["How To","Macam mana nak capai {d} — dengan lebih yakin dan tanpa rasa was-was?"],
+  ["Numbered List","5 perkara yang setiap {c} patut check sebelum beli preloved luxury bag."],
+  ["Question Hook","Kenapa ramai {c} masih takut beli preloved, walaupun harganya jauh lebih berbaloi?"],
+  ["Negative Hook","Jangan booking preloved bag itu dulu — sebelum awak tahu satu perkara penting ini."],
+  ["Curiosity Gap","Ada satu perkara tentang preloved luxury yang ramai {c} tak perasan — dan ia boleh jimat awak ribuan ringgit."],
+  ["Secret Formula","Rahsia beli luxury bag dengan penuh yakin — dan tanpa rasa bersalah — yang jarang orang kongsi."],
+  ["Mistake Hook","3 kesilapan yang akhirnya buat buyer overpay dan menyesal masa beli preloved."],
+  ["Contrarian Hook","Preloved bag bukan berisiko sebab ia preloved.\nIa berisiko bila awak beli tanpa proof dan tanpa pastikan condition sebenar."],
+  ["Urgency Hook","Sebelum awak join live handbag malam ni — fahami dulu cara nilai condition yang betul."],
+  ["Specific Result Hook","Macam mana {c} boleh own luxury bag original bawah harga retail — dengan satu keputusan yang bijak."],
+  ["Who Else Wants","Siapa lagi nak {d}, tanpa rasa overpay?"],
+  ["Little Known Ways","Cara yang jarang dikongsi untuk {d} — dengan lebih yakin."],
+  ["The Truth About","Kebenaran tentang preloved luxury bag yang setiap {c} patut tahu sebelum beli."],
+  ["If-Then Hook","Kalau awak {p} — tapi tetap nak own authentic luxury bag — ini memang untuk awak."],
+  ["Stop Doing This","Berhenti pilih preloved bag sebab harga murah semata — kalau awak betul-betul nak piece yang berbaloi."]
+ ]
+};
+
+const $ = id=>document.getElementById(id);
+function grouped(sel,obj,none){let h=none?`<option value="">— ${none} —</option>`:"";for(const g in obj){h+=`<optgroup label="${g}">`+obj[g].map(v=>`<option>${v.replace(/"/g,'&quot;')}</option>`).join("")+`</optgroup>`;}sel.innerHTML=h;}
+function flat(sel,arr,none){sel.innerHTML=(none?`<option value="">— ${none} —</option>`:"")+arr.map(v=>`<option>${v}</option>`).join("");}
+grouped($("callout"),CALLOUTS);
+grouped($("pain"),PAINS,"skip pain");
+flat($("desire"),DESIRES,"skip desire");
+flat($("solution"),SOLUTIONS,"skip solution");
+grouped($("cta"),CTAS,"skip CTA");
+$("formula").innerHTML=Object.keys(OPEN).map(cat=>`<optgroup label="${cat}">`+OPEN[cat].map((f,i)=>`<option value="${cat}::${i}">${f[0]}</option>`).join("")+`</optgroup>`).join("");
+
+const PAINGROUP={};for(const g in PAINS)PAINS[g].forEach(p=>PAINGROUP[p]=g);
+const stripNak=s=>s.replace(/^nak\s+/,"");
+let idx={mech:0,pay:0,pos:0};
+
+function buildLines(){
+  const parts=$("formula").value.split("::"), cat=parts[0], i=+parts[1];
+  const open=OPEN[cat][i][1];
+  const c=$("callout").value, p=$("pain").value, d=$("desire").value, sol=$("solution").value;
+  const cta=$("cta").value || DEFAULT_CTA;
+  const pTxt=p||DEFAULT_PAIN, dTxt=stripNak(d||DEFAULT_DESIRE);
+  let opening=open.replace(/\{c\}/g,c).replace(/\{p\}/g,pTxt).replace(/\{d\}/g,dTxt);
+  let lines=opening.split("\n");
+  if(cat!=="Benefit"){
+    if(sol) lines.push(sol);
+    const grp=(p&&PAINGROUP[p])?PAINGROUP[p]:"default";
+    lines.push(MECH[grp][idx.mech%2]);
+  } else if(sol){ lines.push(sol); }
+  if(d) lines.push(`Akhirnya, ini bukan sekadar dapat handbag — awak dapat apa yang awak cari sebenarnya: ${stripNak(d)}.`);
+  else lines.push(PAYOFF_DEFAULT[idx.pay%3]);
+  lines.push(POSITIONING[idx.pos%3]);
+  lines.push(cta);
+  return {lines, cat, name:OPEN[cat][i][0], used:{p:!!p,d:!!d,s:!!sol,a:!!$("cta").value}};
+}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function render(){
+  const r=buildLines();
+  $("script").innerHTML=r.lines.map((l,i)=> i===0?`<span class="lead">${esc(l)}</span>`:esc(l)).join("\n");
+  const chips=[`<span class="chip">Callout</span>`];
+  if(r.used.p)chips.push(`<span class="chip">Pain</span>`);
+  if(r.used.d)chips.push(`<span class="chip">Desire</span>`);
+  if(r.used.s)chips.push(`<span class="chip">Solution</span>`);
+  chips.push(`<span class="chip">${r.used.a?'CTA':'CTA (default)'}</span>`);
+  $("meta").innerHTML=`<b>${r.name}</b> · ${r.cat} &nbsp; ${chips.join(" ")}`;
+  $("legend").innerHTML=`Susunan: <b style="color:var(--gold)">hook → pain/desire → functional value → symbolic value → brand positioning → CTA</b>.`;
+  window._plain=r.lines.join("\n");
+}
+["callout","pain","desire","formula","solution","cta"].forEach(id=>$(id).addEventListener("change",()=>{idx={mech:0,pay:0,pos:0};render();}));
+function fallback(txt,done){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}ta.remove();done();}
+$("copyBtn").addEventListener("click",()=>{
+  const txt=window._plain||"";
+  const done=()=>{const b=$("copyBtn");b.textContent="✓ Disalin";b.classList.add("copied");setTimeout(()=>{b.textContent="Copy skrip";b.classList.remove("copied");},1400);};
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback(txt,done));}else fallback(txt,done);
+});
+$("varyBtn").addEventListener("click",()=>{idx={mech:idx.mech+1,pay:idx.pay+1,pos:idx.pos+1};render();});
+function pickRandom(sel){const o=[...sel.querySelectorAll("option")].filter(x=>x.value!=="");sel.value=o[Math.floor(Math.random()*o.length)].value;}
+$("randBtn").addEventListener("click",()=>{
+  pickRandom($("callout"));pickRandom($("solution"));pickRandom($("cta"));pickRandom($("formula"));
+  if(Math.random()<.6){pickRandom($("pain"));$("desire").value="";}else{pickRandom($("desire"));$("pain").value="";}
+  idx={mech:Math.floor(Math.random()*2),pay:Math.floor(Math.random()*3),pos:Math.floor(Math.random()*3)};render();
+});
+$("resetBtn").addEventListener("click",()=>{$("callout").selectedIndex=0;$("pain").value="";$("desire").value="";$("formula").selectedIndex=0;$("solution").value="";$("cta").value="";idx={mech:0,pay:0,pos:0};render();});
+$("pain").value="";$("desire").value="";$("solution").value="";$("cta").value="";
+render();
+</script>
+</body>
+</html>
